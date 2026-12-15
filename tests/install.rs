@@ -1,6 +1,6 @@
 use std::{fs, path::Path};
 
-use crate::{
+use stylo::{
     config::Config,
     installer::{Installer, Options},
     manifest::{InstalledEntry, InstalledFile, Manifest},

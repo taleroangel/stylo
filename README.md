@@ -40,7 +40,12 @@ Global options: `-v/-vv/-vvv` verbosity, `-c/--config <PATH>`, `-y/--yes`.
 
 ## Configuration
 
-Config lives at `~/.config/stylo/config.yaml` (XDG). Minimal example:
+Config lives at `~/.config/stylo/config.yaml` (XDG). The XDG variables
+(`XDG_CONFIG_HOME`, `XDG_CACHE_HOME`, `XDG_DATA_HOME`, `XDG_STATE_HOME`)
+are honoured first on every platform, including macOS; when they are unset,
+stylo falls back to the platform defaults (e.g.
+`~/Library/Application Support/stylo/config.yaml` on macOS). Run
+`stylo path` to see the resolved locations. Minimal example:
 
 ```yaml
 fonts:
@@ -82,10 +87,10 @@ stylo install google:Bitcount
 Optional `settings:` block: `font_dir` (override install directory) and
 `refresh_cache` (run `fc-cache`/`atsutil` after changes, default `true`).
 
-Stylo installs into the per-user font directory (`~/.local/share/fonts` on
+Stylo installs into the per-user font directory (`$XDG_DATA_HOME/fonts` on
 Linux, `~/Library/Fonts` on macOS) and records installed files in a manifest
-at `~/.local/state/stylo/manifest.yaml`, which is the source of truth for
-removal.
+under the state directory (`$XDG_STATE_HOME/stylo/manifest.yaml`, falling
+back to the platform default), which is the source of truth for removal.
 
 ## AI Disclosure
 
