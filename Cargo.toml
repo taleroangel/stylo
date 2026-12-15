@@ -1,5 +1,5 @@
 [package]
-name = "stylo"
+name = "stylo-cli"
 version = "0.1.0"
 edition = "2024"
 description = "Declarative font manager for Linux and macOS"
@@ -8,6 +8,10 @@ readme = "README.md"
 rust-version = "1.89"
 keywords = ["fonts", "fontconfig", "cli", "xdg"]
 categories = ["command-line-utilities"]
+
+[[bin]]
+name = "stylo"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"

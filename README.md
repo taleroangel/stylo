@@ -9,9 +9,7 @@ so cleanup is safe.
 ## Install
 
 ```bash
-cargo install --path .
-# or
-cargo build --release
+cargo install stylo-cli
 ```
 
 ## Usage
