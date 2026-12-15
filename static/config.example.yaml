@@ -1,0 +1,25 @@
+# Stylo configuration
+#
+# Declare fonts here, then run `stylo sync`.
+#
+# `source` may be an http(s) URL to a font file or a .zip / .tar.gz archive,
+# a file:// URL, a local path (relative paths resolve from $HOME), or the
+# shorthand `google:<Family>` for a family from Google Fonts, e.g.:
+#   - name: Bitcount
+#     source: google:Bitcount
+#
+# Optional per-font keys: id, enabled, version, sha256, files, exclude.
+
+settings:
+  # Run fc-cache (Linux) / atsutil (macOS) after changes.
+  refresh_cache: true
+
+  # Override the platform user font directory.
+  # font_dir: ~/.local/share/fonts
+
+fonts:
+  - name: JetBrains Mono
+    source: https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
+    # Install only the static TTF faces from the archive.
+    files:
+      - "fonts/ttf/*.ttf"
