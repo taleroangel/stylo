@@ -18,6 +18,10 @@ settings:
   # font_dir: ~/.local/share/fonts
 
 fonts:
+  - name: Roboto
+    # Install from well-known source 'Google Fonts'
+    source: google:roboto
+
   - name: JetBrains Mono
     source: https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
     # Install only the static TTF faces from the archive.
