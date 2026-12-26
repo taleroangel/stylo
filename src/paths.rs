@@ -47,6 +47,8 @@ impl Paths {
             &home_dir,
             project.cache_dir().to_path_buf(),
         );
+        let data_base_dir = xdg_dir_from(std::env::var("XDG_DATA_HOME").ok(), &home_dir)
+            .unwrap_or_else(|| base.data_dir().to_path_buf());
         let data_dir = xdg_app_dir("XDG_DATA_HOME", &home_dir, project.data_dir().to_path_buf());
         let state_dir = xdg_app_dir(
             "XDG_STATE_HOME",
@@ -69,7 +71,7 @@ impl Paths {
             None => default_config_file,
         };
 
-        let font_dir = default_font_dir(&home_dir, &data_dir);
+        let font_dir = default_font_dir(&home_dir, &data_base_dir);
         let manifest_file = state_dir.join("manifest.yaml");
 
         Ok(Self {
@@ -214,8 +216,9 @@ fn default_font_dir(home: &Path, data_dir: &Path) -> PathBuf {
     #[cfg(not(target_os = "macos"))]
     {
         // Linux and other Unix systems: fontconfig scans
-        // $XDG_DATA_HOME/fonts (~/.local/share/fonts by default). `data_dir`
-        // already reflects a usable XDG_DATA_HOME when one is set.
+        // $XDG_DATA_HOME/fonts (~/.local/share/fonts by default). The
+        // argument is the XDG data base directory, not stylo's app-specific
+        // `$XDG_DATA_HOME/stylo` directory.
         data_dir.join("fonts")
     }
 }
@@ -226,6 +229,16 @@ mod tests {
 
     fn home() -> PathBuf {
         PathBuf::from("/home/tester")
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    #[test]
+    fn default_font_dir_uses_data_base_directory() {
+        let data_base = home().join(".local/share");
+        assert_eq!(
+            default_font_dir(&home(), &data_base),
+            data_base.join("fonts")
+        );
     }
 
     #[test]
